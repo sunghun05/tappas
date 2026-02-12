@@ -4,16 +4,15 @@
  **/
 #include <vector>
 #include <iostream>
-#include "common/labels/imagenet.hpp"
+#include "common/labels/wstb_3stats.hpp"
 #include "common/tensors.hpp"
 #include "common/math.hpp"
-#include "classification.hpp"
+#include "wstbag_mobilenet.hpp"
 #include "xtensor/xadapt.hpp"
 #include "xtensor/xarray.hpp"
 
-#define RESNET_50_LAYER_NAME "resnet_v1_50/softmax1"
-#define MOBILENET_V1_LAYER_NAME "mobilenet_v1/softmax1"
-#define RESNET_V1_18_LAYER_NAME "resnet_v1_18/softmax1"
+#define MOBILENET_V3_LAYER_NAME "mobilenet_v3/softmax1"
+
 #define COMMA ","
 
 void top1(HailoROIPtr roi, std::string layer_name, int label_offset)
@@ -37,7 +36,7 @@ void top1(HailoROIPtr roi, std::string layer_name, int label_offset)
 
     // Extrats the label of the top score.
     int index = top_k_scores[0] - label_offset;
-    std::string labels = common::imagenet_labels[index];
+    std::string labels = common::wstb_labels[index];
 
     // If there are multiple synonyms for this class, take only the first.
     int comma_pos = labels.find(COMMA);
@@ -56,20 +55,10 @@ void top1(HailoROIPtr roi, std::string layer_name, int label_offset)
 
 void filter(HailoROIPtr roi)
 {
-    top1(roi, RESNET_50_LAYER_NAME, 0);
+    top1(roi, MOBILENET_V3_LAYER_NAME, 0);
 }
 
-void resnet_v1_50(HailoROIPtr roi)
+void mobilenet_v3(HailoROIPtr roi)
 {
-    top1(roi, RESNET_50_LAYER_NAME, 0);
-}
-
-void mobilenet_v1(HailoROIPtr roi)
-{
-    top1(roi, MOBILENET_V1_LAYER_NAME, 1);
-}
-
-void resnet_v1_18(HailoROIPtr roi)
-{
-    top1(roi, RESNET_V1_18_LAYER_NAME, 0);
+    top1(roi, MOBILENET_V3_LAYER_NAME, 1);
 }

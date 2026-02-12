@@ -1,0 +1,12 @@
+scripts/
+sources/
+resources/
+tools/
+
+*.log
+*.mp4
+*.hef
+
+build.release/
+open_source/
+__pycache__/

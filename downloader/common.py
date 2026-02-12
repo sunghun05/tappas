@@ -114,7 +114,7 @@ class Downloader(ABC):
 
         if md5 in self._md5_cache_dict:
             self._logger.info(f'Creating softlink {self._md5_cache_dict[md5]} to {destination_path}')
-            create_symlink_command = f"ln -s {self._md5_cache_dict[md5]} {destination_path}"
+            create_symlink_command = f"cp {self._md5_cache_dict[md5]} {destination_path}"
             subprocess.run(create_symlink_command.split(), check=True)
         else:
             self._logger.info(f'Downloading {requirement.source} into {destination_path}')

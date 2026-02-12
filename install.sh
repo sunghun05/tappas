@@ -105,12 +105,12 @@ function python_venv_create_and_install() {
     echo "Creating new virtualenv ($VENV_NAME) in ($VENV_PATH) and installing into it"
     # if target platform is rpi5 add --system-site-packages flag to the virtualenv creation
     if [ "$target_platform" == "rpi5" ]; then
-      python3 -m virtualenv --system-site-packages $VENV_PATH/$VENV_NAME
+      python3 -m virtualenv --always-copy --system-site-packages $VENV_PATH/$VENV_NAME
     elif [[ ${#python_version} -gt 1 ]]; then
       # request specifc python_version requires venv
-      python${python_version} -m venv $VENV_PATH/$VENV_NAME
+      python${python_version} -m venv --copies $VENV_PATH/$VENV_NAME
     else
-      python3 -m virtualenv $VENV_PATH/$VENV_NAME
+      python3 -m virtualenv --always-copy $VENV_PATH/$VENV_NAME
     fi
     source ${VENV_PATH}/$VENV_NAME/bin/activate
   fi
